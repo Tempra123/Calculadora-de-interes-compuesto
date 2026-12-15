@@ -1,59 +1,64 @@
-# InteresCompuesto
+# CapiCrece · Calculadora de interés compuesto
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Proyecto de **Sistemas Económicos · Grupo 2** (UMSS).
+Aplicación web interactiva para aprender y calcular interés simple y compuesto, basada en la unidad *Valor del dinero en el tiempo*.
 
-## Development server
+🔗 **Demo en línea:** https://sistmate.github.io/SistEco/
 
-To start a local development server, run:
+## ¿Qué hace?
 
-```bash
-ng serve
-```
+No es una página para deslizar: es una experiencia de **pantalla única por escenas**. Se avanza con botones y el contenido cambia con animación, sin scroll.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Introducción animada y portada con el logo.
+- Explicación de qué es el interés compuesto y comparación con el simple.
+- Beneficios y riesgos, y la fórmula explicada.
+- Calculadora paso a paso, con resultado animado y gráfico de trayectoria.
+- Menú superior para saltar a cualquier sección.
 
-## Code scaffolding
+## Tecnologías
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Angular 22 · TypeScript · SCSS · Signals · Vitest
 
-```bash
-ng generate component component-name
-```
+## Cómo ejecutarlo en tu computador
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Necesitas **Node.js 22.22.3 o superior** (o 24.15+) y npm. Con versiones anteriores, Angular no instala.
 
 ```bash
-ng build
+git clone -b G2-INTERES-COMPUESTO git@github.com:SistMate/SistEco.git
+cd SistEco
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abre http://localhost:4200. La página se actualiza sola al guardar cambios.
 
-## Running unit tests
+| Comando | Para qué sirve |
+|---|---|
+| `npm start` | Servidor de desarrollo |
+| `npm run build` | Compila la versión final en `dist/` |
+| `npm test` | Ejecuta las pruebas |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Estructura
 
-```bash
-ng test
+```
+src/app/
+├── services/     # Lógica: fórmulas, simulación, navegación entre escenas
+├── components/   # Escenas de la página (intro, hero, calculadora, resultado…)
+├── shared/       # Piezas reutilizables (modal, tarjeta, campos, logo…)
+└── marca.ts      # Nombre, logo y créditos, en un solo lugar
 ```
 
-## Running end-to-end tests
+Regla del proyecto: **los componentes no llevan fórmulas**. Todo el cálculo vive en `services/formulas.ts` y los componentes solo lo llaman.
 
-For end-to-end (e2e) testing, run:
+## Despliegue
 
-```bash
-ng e2e
-```
+Se publica con GitHub Pages mediante GitHub Actions (`.github/workflows/deploy.yml`). Cada `push` a la rama `G2-INTERES-COMPUESTO` compila y publica la página.
+También puede ejecutarse a mano desde la pestaña **Actions → Deploy a GitHub Pages → Run workflow**.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Integrantes
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Dylan Alex Temprano Villarpando 
+- Madeline Melina Colque
+- Ian Hans Escobar Urey
+- Britany Ariel Blanco Quispe 
+- Jazmin Cuizara Segarra 
