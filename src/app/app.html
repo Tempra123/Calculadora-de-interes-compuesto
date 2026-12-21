@@ -1,5 +1,6 @@
 <div class="app" [class.en-portada]="nav.actual() === 'portada'">
   <div class="luces" aria-hidden="true"><span></span><span></span></div>
+  <app-fondo-navidad />
 
   @if (nav.actual() !== 'portada') {
     <app-navbar class="cabecera" animate.enter="bajar" animate.leave="subir" />

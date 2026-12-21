@@ -12,7 +12,7 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   padding: clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5rem) clamp(2.5rem, 6vw, 5rem);
   background:
-    radial-gradient(120% 90% at 90% 10%, #7c3f58 0%, transparent 55%),
+    radial-gradient(120% 90% at 90% 10%, var(--primario) 0%, transparent 55%),
     linear-gradient(160deg, var(--primario-oscuro), var(--primario-profundo) 70%);
   color: var(--crema);
 }
@@ -26,11 +26,19 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 246, 211, 0.25);
+  border: 1px solid color-mix(in srgb, var(--crema) 25%, transparent);
   border-radius: 50%;
-  background: rgba(255, 246, 211, 0.08);
+  background: color-mix(in srgb, var(--crema) 8%, transparent);
   color: var(--crema);
   cursor: pointer;
+}
+
+/* Junto al botón de sonido, a su izquierda */
+.tema {
+  position: absolute;
+  top: 1rem;
+  right: calc(1rem + 44px + 0.5rem);
+  z-index: 3;
 }
 
 .iniciar .icono {
@@ -48,7 +56,7 @@
   right: -14vmax;
   bottom: -20vmax;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(235, 107, 111, 0.45), transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--coral) 45%, transparent), transparent 65%);
   animation: latir 6s ease-in-out infinite alternate;
 }
 
@@ -107,8 +115,8 @@ h1 {
   gap: 0.6rem;
   padding: 1.5rem;
   border-radius: 28px;
-  background: rgba(255, 246, 211, 0.07);
-  border: 1px solid rgba(255, 246, 211, 0.18);
+  background: color-mix(in srgb, var(--crema) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--crema) 18%, transparent);
 }
 
 .barras {
@@ -122,7 +130,7 @@ h1 {
 .barra {
   flex: 1;
   border-radius: 8px 8px 4px 4px;
-  background: rgba(255, 246, 211, 0.14);
+  background: color-mix(in srgb, var(--crema) 14%, transparent);
   transform-origin: bottom;
   transition:
     background-color 300ms ease,
@@ -144,7 +152,7 @@ h1 {
   background: var(--durazno);
   color: var(--durazno-profundo);
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(249, 168, 117, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--durazno) 35%, transparent);
   transition: transform 300ms var(--curva);
 
   .icono {

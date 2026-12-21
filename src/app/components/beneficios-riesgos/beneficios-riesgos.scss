@@ -27,8 +27,8 @@
 }
 
 .cartas {
-  --frente-1: #7c3f58;
-  --frente-2: #3b0a22;
+  --frente-1: var(--primario);
+  --frente-2: var(--primario-profundo);
   --frente-texto: var(--crema);
   --acento: var(--coral-brillante);
   list-style: none;
@@ -44,8 +44,8 @@
   perspective: 1200px;
 
   &.riesgos {
-    --frente-1: #f7a0a2;
-    --frente-2: #e0676b;
+    --frente-1: var(--coral-brillante);
+    --frente-2: var(--coral);
     --frente-texto: var(--coral-profundo);
     --acento: var(--coral-profundo);
   }
@@ -106,7 +106,7 @@
 .frente {
   background: linear-gradient(150deg, var(--frente-1), var(--frente-2));
   color: var(--frente-texto);
-  border: 1px solid rgba(255, 246, 211, 0.18);
+  border: 1px solid color-mix(in srgb, var(--crema) 18%, transparent);
 
   .titulo {
     margin-top: auto;
@@ -156,7 +156,7 @@
   border-radius: 16px;
   font-size: 1.9rem;
   color: var(--acento);
-  background: rgba(255, 246, 211, 0.14);
+  background: color-mix(in srgb, var(--crema) 14%, transparent);
   animation: flotar 3.5s ease-in-out infinite;
 }
 
@@ -183,7 +183,7 @@
   gap: 0.3rem;
   padding: 0.25rem 0.7rem;
   border-radius: 99px;
-  background: rgba(255, 246, 211, 0.16);
+  background: color-mix(in srgb, var(--crema) 16%, transparent);
   font: 600 0.8rem var(--fuente-titulo);
 }
 

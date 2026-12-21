@@ -48,7 +48,7 @@
   height: 12px;
   margin-top: -3px;
   border-radius: 50%;
-  background: linear-gradient(#ffe2a8, #e9a04f);
+  background: linear-gradient(color-mix(in srgb, var(--durazno) 55%, white), var(--durazno));
   border: 2px solid var(--durazno-profundo);
   box-shadow: 0 2px 0 var(--durazno-profundo);
   transform: translateX(calc(sin(var(--n) * 1.7) * 4px));

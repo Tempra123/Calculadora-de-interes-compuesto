@@ -1,0 +1,172 @@
+:host {
+  display: none; /* _temas.scss lo muestra solo con el tema Navidad */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Árbol ---------- */
+.arbol {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 97%;
+  width: auto;
+  translate: -50% 0;
+  opacity: 0.85;
+  overflow: visible; /* el halo de la estrella sobresale del dibujo */
+}
+
+.tronco {
+  fill: var(--durazno-profundo);
+}
+
+.rama {
+  fill: var(--primario-oscuro);
+  stroke: color-mix(in srgb, var(--primario) 55%, white);
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  stroke-linejoin: round;
+
+  &.clara {
+    fill: var(--primario);
+  }
+}
+
+.cuerda {
+  fill: none;
+  stroke: var(--durazno);
+  stroke-opacity: 0.6;
+  stroke-width: 1.6;
+}
+
+/* Luces que titilan, cada una a destiempo */
+.bombilla {
+  animation: titilar 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.37s);
+
+  &.c0 { fill: var(--coral-brillante); color: var(--coral-brillante); }
+  &.c1 { fill: var(--durazno); color: var(--durazno); }
+  &.c2 { fill: var(--crema); color: var(--crema); }
+  &.c3 { fill: var(--coral); color: var(--coral); }
+}
+
+@keyframes titilar {
+  0%,
+  100% {
+    opacity: 0.35;
+    filter: none;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+}
+
+.adorno {
+  .gancho {
+    fill: var(--durazno);
+  }
+
+  &.c0 circle:not(.brillo) { fill: var(--coral); }
+  &.c1 circle:not(.brillo) { fill: var(--durazno); }
+  &.c2 circle:not(.brillo) { fill: var(--crema); }
+  &.c3 circle:not(.brillo) { fill: var(--coral-brillante); }
+
+  .brillo {
+    fill: #fff;
+    fill-opacity: 0.7;
+  }
+}
+
+.estrella {
+  polygon {
+    fill: var(--durazno);
+    stroke: color-mix(in srgb, var(--durazno) 55%, white);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .halo {
+    fill: var(--durazno);
+    opacity: 0.22;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: resplandor 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes resplandor {
+  to {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+}
+
+/* ---------- Esferas de abajo ---------- */
+.esferas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding-inline: 1%;
+}
+
+.esfera {
+  position: relative;
+  flex: none;
+  width: calc(var(--t) * var(--escala, 1));
+  height: calc(var(--t) * var(--escala, 1));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 6%, transparent 16%),
+    radial-gradient(circle at 50% 45%, var(--c), color-mix(in srgb, var(--c) 50%, black));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% -10px;
+  animation: balanceo 4.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--n) * -0.7s);
+
+  /* Casquillo dorado */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 28%;
+    height: 9px;
+    translate: -50% 0;
+    border-radius: 2px 2px 0 0;
+    background: var(--durazno);
+  }
+}
+
+@keyframes balanceo {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* Hueco en el centro para que se lea el texto de créditos */
+.hueco {
+  flex: 0 0 min(300px, 44vw);
+}
+
+/* Celular: esferas más chicas y solo 3 a cada lado del hueco */
+@media (max-width: 700px) {
+  .esferas {
+    --escala: 0.75;
+  }
+
+  .esfera:nth-child(n + 4):nth-child(-n + 7),
+  .esfera:nth-child(n + 12) {
+    display: none;
+  }
+}

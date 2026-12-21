@@ -1,0 +1,37 @@
+<svg class="arbol" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax meet">
+  <rect class="tronco" x="178" y="484" width="44" height="64" rx="4" />
+
+  @for (d of ramas; track $index) {
+    <path class="rama" [class.clara]="$index % 2 === 1" [attr.d]="d" />
+  }
+
+  @for (d of cuerdas; track $index) {
+    <path class="cuerda" [attr.d]="d" />
+  }
+
+  @for (b of bombillas; track b.n) {
+    <circle class="bombilla c{{ b.color }}" r="4.5" [attr.cx]="b.x" [attr.cy]="b.y" [style.--n]="b.n" />
+  }
+
+  @for (a of adornosArbol; track $index) {
+    <g class="adorno c{{ a.color }}">
+      <rect class="gancho" [attr.x]="a.x - 2" [attr.y]="a.y - a.r - 5" width="4" height="6" rx="1" />
+      <circle [attr.cx]="a.x" [attr.cy]="a.y" [attr.r]="a.r" />
+      <circle class="brillo" [attr.cx]="a.x - a.r * 0.35" [attr.cy]="a.y - a.r * 0.35" [attr.r]="a.r * 0.28" />
+    </g>
+  }
+
+  <g class="estrella">
+    <circle class="halo" [attr.cx]="200" cy="40" r="38" />
+    <polygon [attr.points]="estrella" />
+  </g>
+</svg>
+
+<div class="esferas">
+  @for (e of esferas; track $index) {
+    @if ($index === 7) {
+      <span class="hueco"></span>
+    }
+    <span class="esfera" [style.--t]="e.t + 'px'" [style.--c]="e.color" [style.--n]="$index"></span>
+  }
+</div>

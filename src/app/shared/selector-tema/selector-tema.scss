@@ -1,0 +1,103 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 30;
+  width: 17rem;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-radius: var(--radio-chico);
+  border: 1px solid color-mix(in srgb, var(--crema) 20%, transparent);
+  background: var(--primario-profundo);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: top right;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sobre-fondo);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--crema) 10%, transparent);
+  }
+
+  &[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--coral) 18%, transparent);
+  }
+}
+
+/* Anillo con los tres colores del tema (toma las variables del data-tema de la muestra) */
+.muestra {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--crema) 35%, transparent);
+  background:
+    radial-gradient(circle, var(--fondo-app-2) 0 30%, transparent 32%),
+    conic-gradient(var(--primario), var(--coral), var(--durazno), var(--primario));
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+
+  strong {
+    font: 600 0.95rem var(--fuente-titulo);
+  }
+
+  small {
+    font-size: 0.78rem;
+    color: var(--sobre-fondo-suave);
+  }
+}
+
+.marca {
+  margin-left: auto;
+  color: var(--coral-brillante);
+}
+
+.panel-entra {
+  animation: panel 200ms var(--curva) both;
+}
+
+.panel-sale {
+  animation: panel 150ms ease reverse both;
+}
+
+@keyframes panel {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+/* Celular: el panel ocupa el ancho de la pantalla, debajo de la barra superior */
+@media (max-width: 600px) {
+  .panel {
+    position: fixed;
+    top: 4.7rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}

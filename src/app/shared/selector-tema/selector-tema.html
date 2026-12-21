@@ -1,0 +1,29 @@
+<button
+  type="button"
+  class="redondo"
+  aria-haspopup="true"
+  [attr.aria-expanded]="abierto()"
+  [attr.aria-label]="'Cambiar tema de color. Tema actual: ' + tema.info().nombre"
+  [attr.title]="'Tema: ' + tema.info().nombre"
+  (click)="alternar()"
+>
+  <span class="icono" aria-hidden="true">palette</span>
+</button>
+
+@if (abierto()) {
+  <div class="panel" role="group" aria-label="Temas de color" animate.enter="panel-entra" animate.leave="panel-sale">
+    @for (t of tema.temas; track t.id) {
+      <button type="button" class="opcion" [attr.aria-pressed]="t.id === tema.actual()" (click)="elegir(t.id)">
+        <!-- data-tema hace que esta muestra use los colores de ese tema, sin repetirlos aquí -->
+        <span class="muestra" [attr.data-tema]="t.id" aria-hidden="true"></span>
+        <span class="textos">
+          <strong>{{ t.nombre }}</strong>
+          <small>{{ t.detalle }}</small>
+        </span>
+        @if (t.id === tema.actual()) {
+          <span class="icono marca" aria-hidden="true">check</span>
+        }
+      </button>
+    }
+  </div>
+}

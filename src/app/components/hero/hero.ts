@@ -3,6 +3,7 @@ import { MARCA } from '../../marca';
 import { Navegacion } from '../../services/navegacion';
 import { Sonido } from '../../services/sonido';
 import { Logo } from '../../shared/logo/logo';
+import { SelectorTema } from '../../shared/selector-tema/selector-tema';
 import { Enfocar } from '../../shared/enfocar/enfocar';
 import { dinero } from '../../shared/formato/formato';
 
@@ -13,7 +14,7 @@ const BASE = 100;
 /** Escena 1: portada. Interacción: tocar la moneda la hace crecer año a año. */
 @Component({
   selector: 'app-hero',
-  imports: [Logo, Enfocar],
+  imports: [Logo, Enfocar, SelectorTema],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

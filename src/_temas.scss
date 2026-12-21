@@ -1,0 +1,171 @@
+/*
+ * TEMAS DE COLOR
+ * --------------------------------------------------------------
+ * Cada tema es un bloque que da valor a las mismas variables.
+ * Los componentes no cambian: solo usan var(--coral), var(--crema), etc.
+ *
+ * Los nombres vienen de la paleta original (coral, durazno, crema…)
+ * y significan ROLES, no colores: --coral es el "acento principal",
+ * --durazno el "acento terciario" y --crema el "claro sobre fondo oscuro".
+ *
+ * Para AGREGAR un tema:
+ *   1. Copia un bloque de abajo, cambia el id ('mi-tema') y los colores.
+ *   2. Agrega { id: 'mi-tema', nombre, detalle } en src/app/temas.ts.
+ *   Nada más: el selector lo muestra solo.
+ *
+ * Reglas para que se lea bien (contraste mínimo 4.5:1):
+ *   - --texto y --texto-suave van sobre --superficie y --superficie-alta (claras).
+ *   - --sobre-fondo y --sobre-fondo-suave van sobre --fondo-app (oscuro).
+ *   - --coral-profundo es el texto de los botones sobre --coral.
+ */
+
+/* Clásico: ciruela, coral y durazno (es el predeterminado) */
+:root,
+[data-tema='clasico'] {
+  /* Primario */
+  --primario: #7c3f58;
+  --primario-oscuro: #5e1b3c;
+  --primario-profundo: #2f0618;
+  --primario-claro: #ffd9e3;
+  --primario-suave: #f3d6df;
+
+  /* Acento principal (en el Clásico: rojo coral) */
+  --coral: #eb6b6f;
+  --coral-medio: #d04c50;
+  --coral-oscuro: #ad3439;
+  --coral-profundo: #410007;
+  --coral-claro: #ffdad8;
+
+  /* Terciario (en el Clásico: durazno) */
+  --durazno: #f9a875;
+  --durazno-oscuro: #8e4e00;
+  --durazno-profundo: #4d2600;
+  --durazno-claro: #ffdcc5;
+
+  /* Neutros y superficies */
+  --crema: #fff6d3;
+  --fondo: #ebe6c0;
+  --superficie: #f8f3d2;
+  --superficie-alta: #fffbe6;
+  --contorno: #7d7a62;
+  --contorno-suave: #d6d0ab;
+  --invertido: #33331a;
+
+  /* Texto sobre tarjetas claras */
+  --texto: #1f1d0a;
+  --texto-suave: #50414a;
+
+  /* Fondo de la app y el texto que va encima */
+  --fondo-app: #2f0618;
+  --fondo-app-2: #4a1230;
+  --sobre-fondo: #fff6d3;
+  --sobre-fondo-suave: #e9c9d4;
+  --coral-brillante: #ff8f8f;
+
+  /* Velo oscuro detrás de ventanas y menús */
+  --velo: #14030b;
+}
+
+@mixin tema($id) {
+  /* :root[...] gana al :root del Clásico; [data-tema] sirve para las muestras del selector */
+  :root[data-tema='#{$id}'],
+  [data-tema='#{$id}'] {
+    @content;
+  }
+}
+
+/* Navidad: pino, rojo y oro, con árbol, esferas y nieve */
+@include tema('navidad') {
+  /* Primario (en Navidad: verde pino) */
+  --primario: #2e6b4f;
+  --primario-oscuro: #17432f;
+  --primario-profundo: #0a2418;
+  --primario-claro: #cdebd9;
+  --primario-suave: #e1f1e7;
+
+  /* Acento principal (en Navidad: rojo) */
+  --coral: #ee5c54;
+  --coral-medio: #b8262b;
+  --coral-oscuro: #8f1a1f;
+  --coral-profundo: #2a0204;
+  --coral-claro: #ffdad6;
+
+  /* Terciario (en Navidad: oro) */
+  --durazno: #f2c14e;
+  --durazno-oscuro: #7a5a00;
+  --durazno-profundo: #3f2d00;
+  --durazno-claro: #fff0c4;
+
+  /* Neutros y superficies */
+  --crema: #fff8ee;
+  --fondo: #e6ebdf;
+  --superficie: #f5f6ee;
+  --superficie-alta: #fffdf7;
+  --contorno: #6f7a6c;
+  --contorno-suave: #cdd6c8;
+  --invertido: #14291e;
+
+  /* Texto sobre tarjetas claras */
+  --texto: #14211a;
+  --texto-suave: #43534a;
+
+  /* Fondo de la app y el texto que va encima */
+  --fondo-app: #0a2418;
+  --fondo-app-2: #14412c;
+  --sobre-fondo: #fff8ee;
+  --sobre-fondo-suave: #cfe3d6;
+  --coral-brillante: #ff8a80;
+
+  /* Velo oscuro detrás de ventanas y menús */
+  --velo: #04120b;
+}
+
+/* ---------- Decoración del tema Navidad ---------- */
+
+/* El árbol y las esferas son el componente <app-fondo-navidad>: solo se muestra en este tema */
+:root[data-tema='navidad'] app-fondo-navidad {
+  display: block;
+}
+
+/* La portada deja ver el árbol del fondo (en los otros temas tiene su propio fondo) */
+:root[data-tema='navidad'] .portada {
+  background: radial-gradient(90% 70% at 85% 0%, color-mix(in srgb, var(--primario) 55%, transparent), transparent 60%);
+}
+
+/* Nieve que cae (tres capas a distinta velocidad) */
+:root[data-tema='navidad'] .app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 130px 90px, #fff 50%, transparent 52%),
+    radial-gradient(3px 3px at 80px 160px, #fff 50%, transparent 52%),
+    radial-gradient(2.5px 2.5px at 40px 60px, #fff 50%, transparent 52%),
+    radial-gradient(2.5px 2.5px at 200px 210px, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 60px 40px, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 120px 100px, #fff 50%, transparent 52%);
+  background-size:
+    220px 220px, 220px 220px,
+    340px 340px, 340px 340px, 340px 340px,
+    150px 150px, 150px 150px;
+  opacity: 0.85;
+  animation: nieve 22s linear infinite;
+}
+
+@keyframes nieve {
+  to {
+    background-position:
+      0 220px, 0 220px,
+      0 340px, 0 340px, 0 340px,
+      0 150px, 0 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tema='navidad'] .app::after {
+    display: none;
+  }
+}
