@@ -2,7 +2,7 @@
   display: block;
   --c-capital: var(--primario-oscuro);
   --c-sobre-capital: var(--coral-medio);
-  --c-sobre-intereses: #c46a1b;
+  --c-sobre-intereses: color-mix(in srgb, var(--durazno), var(--durazno-oscuro));
 }
 
 .rejilla {

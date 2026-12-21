@@ -7,6 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Aprende y calcula interés simple y compuesto, paso a paso.">
   <meta name="theme-color" content="#2f0618">
+  <script>
+    /* Aplica el tema guardado antes de que cargue la app, para evitar un parpadeo (clave: redito-tema) */
+    try { var t = localStorage.getItem('redito-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">

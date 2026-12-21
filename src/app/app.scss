@@ -24,13 +24,13 @@
   &:first-child {
     top: -25vmax;
     right: -20vmax;
-    background: radial-gradient(circle, rgba(235, 107, 111, 0.22), transparent 65%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--coral) 22%, transparent), transparent 65%);
   }
 
   &:last-child {
     bottom: -30vmax;
     left: -20vmax;
-    background: radial-gradient(circle, rgba(249, 168, 117, 0.14), transparent 65%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--durazno) 14%, transparent), transparent 65%);
     animation-duration: 22s;
   }
 }
@@ -115,8 +115,8 @@
   font: 600 0.72rem var(--fuente-titulo);
   letter-spacing: 0.06em;
   white-space: nowrap;
-  color: #c79aab;
-  background: rgba(47, 6, 24, 0.55);
+  color: var(--sobre-fondo-suave);
+  background: color-mix(in srgb, var(--primario-profundo) 55%, transparent);
   pointer-events: none;
   user-select: none;
 }

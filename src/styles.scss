@@ -1,56 +1,14 @@
+@use 'temas';
+
 /*
- * Paleta tonal (de la guía de estilo):
- *   Primary   #7C3F58  -> morado oscuro / ciruela
- *   Secondary #EB6B6F  -> rojo coral
- *   Tertiary  #F9A875  -> durazno
- *   Neutral   #FFF6D3  -> crema
- * Los tonos oscuros/claros se usan para texto y fondos con contraste AA.
+ * Los colores viven en _temas.scss (un bloque por tema).
+ * Aquí solo están las medidas, tipografías y el movimiento, que son iguales en todos los temas.
  */
 :root {
-  /* Primario (morado oscuro) */
-  --primario: #7c3f58;
-  --primario-oscuro: #5e1b3c;
-  --primario-profundo: #2f0618;
-  --primario-claro: #ffd9e3;
-  --primario-suave: #f3d6df;
-
-  /* Secundario (rojo coral) */
-  --coral: #eb6b6f;
-  --coral-medio: #d04c50;
-  --coral-oscuro: #ad3439;
-  --coral-profundo: #410007;
-  --coral-claro: #ffdad8;
-
-  /* Terciario (durazno) */
-  --durazno: #f9a875;
-  --durazno-oscuro: #8e4e00;
-  --durazno-profundo: #4d2600;
-  --durazno-claro: #ffdcc5;
-
-  /* Neutro (crema) */
-  --crema: #fff6d3;
-  --fondo: #ebe6c0;
-  --superficie: #f8f3d2;
-  --superficie-alta: #fffbe6;
-  --contorno: #7d7a62;
-  --contorno-suave: #d6d0ab;
-  --invertido: #33331a;
-
-  /* Texto (sobre tarjetas claras) */
-  --texto: #1f1d0a;
-  --texto-suave: #50414a;
-
-  /* Fondo de la app: morado oscuro, y el texto que va directamente encima */
-  --fondo-app: #2f0618;
-  --fondo-app-2: #4a1230;
-  --sobre-fondo: #fff6d3;
-  --sobre-fondo-suave: #e9c9d4;
-  --coral-brillante: #ff8f8f;
-
   /* Forma */
   --radio: 20px;
   --radio-chico: 12px;
-  --sombra: 0 6px 24px rgba(47, 6, 24, 0.08);
+  --sombra: 0 6px 24px color-mix(in srgb, var(--primario-profundo) 8%, transparent);
 
   /* Tipografía */
   --fuente-titulo: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -123,6 +81,23 @@ p {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Botón circular de herramientas (sonido, menú, tema) */
+.redondo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--crema) 20%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--crema) 7%, transparent);
+  color: var(--sobre-fondo);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--crema) 16%, transparent);
+  }
 }
 
 /* ---------- Estructura común de una escena ---------- */
@@ -219,7 +194,7 @@ p {
   color: var(--crema);
 
   &:hover {
-    box-shadow: 0 8px 20px rgba(94, 27, 60, 0.3);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--primario-oscuro) 30%, transparent);
   }
 }
 
@@ -228,7 +203,7 @@ p {
   color: var(--coral-profundo);
 
   &:hover {
-    box-shadow: 0 8px 24px rgba(235, 107, 111, 0.45);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--coral) 45%, transparent);
   }
 }
 
@@ -250,12 +225,12 @@ p {
 
 /* Contorno claro para usar sobre el fondo oscuro */
 .boton--fantasma {
-  background: rgba(255, 246, 211, 0.06);
+  background: color-mix(in srgb, var(--crema) 6%, transparent);
   color: var(--sobre-fondo);
-  border-color: rgba(255, 246, 211, 0.45);
+  border-color: color-mix(in srgb, var(--crema) 45%, transparent);
 
   &:hover {
-    background: rgba(255, 246, 211, 0.14);
+    background: color-mix(in srgb, var(--crema) 14%, transparent);
   }
 }
 
@@ -267,4 +242,10 @@ p {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Fundido entre temas (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
 }

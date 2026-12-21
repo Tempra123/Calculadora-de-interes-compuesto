@@ -19,7 +19,7 @@
 .progreso {
   height: 8px;
   border-radius: 99px;
-  background: rgba(255, 246, 211, 0.15);
+  background: color-mix(in srgb, var(--crema) 15%, transparent);
   overflow: hidden;
 
   span {
@@ -46,7 +46,7 @@
     min-height: 36px;
     padding: 0.3rem 0.75rem;
     border-radius: 99px;
-    border: 1px solid rgba(255, 246, 211, 0.3);
+    border: 1px solid color-mix(in srgb, var(--crema) 30%, transparent);
     background: transparent;
     font: 600 0.82rem var(--fuente-titulo);
     color: var(--sobre-fondo-suave);
@@ -57,13 +57,13 @@
     }
 
     &:hover {
-      background: rgba(255, 246, 211, 0.1);
+      background: color-mix(in srgb, var(--crema) 10%, transparent);
     }
   }
 
   .hecho {
     color: var(--durazno);
-    border-color: rgba(249, 168, 117, 0.5);
+    border-color: color-mix(in srgb, var(--durazno) 50%, transparent);
   }
 
   .actual {
@@ -194,7 +194,7 @@
 
 @keyframes latir {
   50% {
-    box-shadow: 0 0 0 10px rgba(235, 107, 111, 0);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--coral) 0%, transparent);
     transform: scale(1.04);
   }
 }

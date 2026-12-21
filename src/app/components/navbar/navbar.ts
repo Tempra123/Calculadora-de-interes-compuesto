@@ -3,11 +3,12 @@ import { MARCA } from '../../marca';
 import { Navegacion } from '../../services/navegacion';
 import { Sonido } from '../../services/sonido';
 import { Logo } from '../../shared/logo/logo';
+import { SelectorTema } from '../../shared/selector-tema/selector-tema';
 
 /** Menú superior: marca a la izquierda y secciones a la derecha (hamburguesa en celular). */
 @Component({
   selector: 'app-navbar',
-  imports: [Logo],
+  imports: [Logo, SelectorTema],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
   host: { '(document:keydown.escape)': 'cerrar()' },

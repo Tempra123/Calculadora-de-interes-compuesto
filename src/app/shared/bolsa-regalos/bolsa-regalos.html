@@ -1,0 +1,32 @@
+<svg viewBox="0 0 200 240" role="img" aria-label="La bolsa de Santa recibiendo regalos">
+  <defs>
+    <linearGradient id="tela-bolsa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="tela-1" />
+      <stop offset="1" class="tela-2" />
+    </linearGradient>
+  </defs>
+
+  <g class="bolsa">
+    <!-- Fondo de la boca de la bolsa -->
+    <ellipse class="interior" cx="100" cy="94" rx="50" ry="13" />
+    <path class="piel" d="M50 94 A50 13 0 0 1 150 94" />
+
+    <!-- Regalos: caen y desaparecen detrás del frente de la bolsa -->
+    @for (r of regalos; track $index) {
+      <g [attr.transform]="'translate(' + r.x + ' 20)'">
+        <g class="regalo v{{ r.variante }}" [style.--n]="$index">
+          <rect class="caja" x="-14" y="-10" width="28" height="24" rx="3" />
+          <rect class="tapa" x="-16" y="-16" width="32" height="9" rx="2" />
+          <rect class="cinta" x="-3" y="-16" width="6" height="30" />
+          <path class="cinta" d="M0 -16 C -10 -30 -16 -18 0 -16 C 16 -18 10 -30 0 -16 Z" />
+        </g>
+      </g>
+    }
+
+    <!-- Frente de la bolsa -->
+    <path class="tela" d="M50 94 Q18 150 28 198 Q38 230 100 230 Q162 230 172 198 Q182 150 150 94 Q100 112 50 94 Z" />
+    <path class="cuerda" d="M28 150 Q100 172 172 150" />
+    <polygon class="estrella" points="100,162 105,176 120,176 108,185 112,200 100,191 88,200 92,185 80,176 95,176" />
+    <path class="piel frente" d="M50 94 Q100 112 150 94" />
+  </g>
+</svg>

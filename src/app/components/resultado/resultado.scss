@@ -43,7 +43,7 @@
   height: 12px;
   border-radius: 99px;
   overflow: hidden;
-  background: rgba(255, 246, 211, 0.15);
+  background: color-mix(in srgb, var(--crema) 15%, transparent);
 
   span {
     animation: llenar 1.4s var(--curva) both;
@@ -140,9 +140,9 @@
     gap: 0.4rem;
     min-height: 44px;
     padding: 0.4rem 0.8rem;
-    border: 1px solid rgba(249, 168, 117, 0.5);
+    border: 1px solid color-mix(in srgb, var(--durazno) 50%, transparent);
     border-radius: 14px;
-    background: rgba(249, 168, 117, 0.12);
+    background: color-mix(in srgb, var(--durazno) 12%, transparent);
     color: var(--sobre-fondo);
     font: 600 0.85rem var(--fuente-titulo);
     cursor: pointer;
@@ -156,7 +156,7 @@
 
     &:hover:not(:disabled) {
       transform: translateY(-2px);
-      background: rgba(249, 168, 117, 0.25);
+      background: color-mix(in srgb, var(--durazno) 25%, transparent);
     }
 
     &:disabled {

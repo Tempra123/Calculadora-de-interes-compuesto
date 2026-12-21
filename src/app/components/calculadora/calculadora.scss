@@ -83,7 +83,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffe2a8, var(--durazno) 60%, #d9843d);
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--durazno) 55%, white), var(--durazno) 60%, color-mix(in srgb, var(--durazno) 80%, black));
   border: 2px solid var(--durazno-profundo);
   opacity: 0;
   animation: moneda-cae 1.1s ease-in infinite;

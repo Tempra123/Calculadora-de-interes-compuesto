@@ -4,13 +4,17 @@
   }
   @case ('calculando') {
     <div class="fase calculando" role="status" animate.enter="fase-entra" animate.leave="fase-sale">
-      <div class="alcancia" aria-hidden="true">
-        @for (m of monedas; track m) {
-          <span class="moneda" [style.--n]="m"></span>
-        }
-        <span class="frasco"><span class="icono">savings</span></span>
-      </div>
-      <p>Calculando tu interés compuesto…</p>
+      @if (esNavidad()) {
+        <app-bolsa-regalos aria-hidden="true" />
+      } @else {
+        <div class="alcancia" aria-hidden="true">
+          @for (m of monedas; track m) {
+            <span class="moneda" [style.--n]="m"></span>
+          }
+          <span class="frasco"><span class="icono">savings</span></span>
+        </div>
+      }
+      <p>{{ textoCalculo() }}</p>
     </div>
   }
   @case ('resultado') {

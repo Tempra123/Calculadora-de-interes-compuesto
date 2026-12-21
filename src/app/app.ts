@@ -9,11 +9,12 @@ import { Intro } from './components/intro/intro';
 import { Navbar } from './components/navbar/navbar';
 import { QueEs } from './components/que-es/que-es';
 import { MARCA } from './marca';
+import { FondoNavidad } from './shared/fondo-navidad/fondo-navidad';
 import { Navegacion } from './services/navegacion';
 
 @Component({
   selector: 'app-root',
-  imports: [BeneficiosRiesgos, Calculadora, Comparacion, Formula, Hero, Intro, Navbar, QueEs],
+  imports: [BeneficiosRiesgos, Calculadora, Comparacion, FondoNavidad, Formula, Hero, Intro, Navbar, QueEs],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
